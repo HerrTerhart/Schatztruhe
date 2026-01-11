@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission: Den Code knacken</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Globales Hintergrundbild */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Verhindert Scrollen auf der Hauptebene */
+            background-color: #1a1a1a;
+        }
+
+        /* Hintergrund-Ebene */
+        .background-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Tausche diesen Link gegen dein eigenes Hintergrundbild aus */
+            background-image: url('https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?auto=format&fit=crop&q=80&w=1920'); 
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        /* Container für die Iframes */
+        .page-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: calc(100% - 110px); /* Platz für Navigation unten */
+            display: none;
+            border: none;
+        }
+
+        .page-container.active {
+            display: block;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 110px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            border-top: 2px solid rgba(255, 215, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            z-index: 100;
+        }
+
+        /* Goldene Buttons */
+        .gold-button {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b, #8b4513);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2d2400;
+            font-weight: 900;
+            font-size: 1.3rem;
+            cursor: pointer;
+            border: 2px solid #5c4412;
+            user-select: none;
+        }
+
+        .gold-button:hover {
+            transform: translateY(-10px) scale(1.15);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .gold-button.active {
+            border: 3px solid white;
+            box-shadow: 0 0 35px #ffd700;
+            transform: translateY(-5px);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            text-shadow: 2px 2px 3px black;
+        }
+
+        /* Responsive Anpassung */
+        @media (max-width: 640px) {
+            .nav-bar { gap: 1rem; }
+            .gold-button { width: 55px; height: 55px; font-size: 1.1rem; }
+            .nav-label { font-size: 0.6rem; letter-spacing: 0.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-layer"></div>
+
+    <!-- Die Fenster für deine Stationen mit korrekten Dateinamen -->
+    <div id="briefing" class="page-container active">
+        <iframe src="briefing.html" title="Missionsbriefing"></iframe>
+    </div>
+
+    <div id="stationA" class="page-container">
+        <iframe src="station_a.html" title="Station A"></iframe>
+    </div>
+
+    <div id="stationC" class="page-container">
+        <iframe src="station_c.html" title="Station C"></iframe>
+    </div>
+
+    <div id="stationD" class="page-container">
+        <iframe src="station_d.html" title="Station D"></iframe>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        
+        <div class="nav-item">
+            <div onclick="showPage('briefing')" id="btn-briefing" class="gold-button active">★</div>
+            <span class="nav-label">Briefing</span>
+        </div>
+
+        <div class="nav-item">
+            <div onclick="showPage('stationA')" id="btn-stationA" class="gold-button">A</div>
+            <span class="nav-label">Station A</span>
+        </div>
+
+        <div class="nav-item">
+            <div onclick="showPage('stationC')" id="btn-stationC" class="gold-button">C</div>
+            <span class="nav-label">Station C</span>
+        </div>
+
+        <div class="nav-item">
+            <div onclick="showPage('stationD')" id="btn-stationD" class="gold-button">D</div>
+            <span class="nav-label">Station D</span>
+        </div>
+
+    </nav>
+
+    <script>
+        function showPage(pageId) {
+            // Alle Seiten-Container ausblenden
+            document.querySelectorAll('.page-container').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Alle Buttons zurücksetzen
+            document.querySelectorAll('.gold-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Ziel-Seite und Ziel-Button aktivieren
+            const target = document.getElementById(pageId);
+            const button = document.getElementById('btn-' + pageId);
+            
+            if (target && button) {
+                target.classList.add('active');
+                button.classList.add('active');
+            }
+            
+            console.log("Mission Update: Zeige " + pageId);
+        }
+    </script>
+</body>
+</html>
